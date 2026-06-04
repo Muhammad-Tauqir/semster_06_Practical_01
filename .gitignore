@@ -1,0 +1,10 @@
+*.pkl
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+.vscode/
+.idea/
+*.egg-info/
+dist/

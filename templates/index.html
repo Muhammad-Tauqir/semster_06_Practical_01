@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">Purchase Predictor</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if about_page %}
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 about-card">
+            <div class="card-body text-center p-5">
+                <h2 class="fw-bold mb-4">About Purchase Predictor</h2>
+                <p class="lead">This application uses a machine learning model to predict whether a customer is likely to purchase a product based on their age, gender, and estimated salary.</p>
+                <p>The model was trained on the Social Network Ads dataset using a Random Forest Classifier, achieving high accuracy in predicting customer purchasing behavior.</p>
+                <p class="mt-4"><strong>Technologies used:</strong> Python, Flask, Scikit-learn, Pandas, Bootstrap 5</p>
+                <a href="/" class="btn btn-custom mt-3">Back to Predictor</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="hero-section d-flex align-items-center">
+        <div class="container text-center text-white">
+            <h1 class="display-4 fw-bold">Will They Buy?</h1>
+            <p class="lead fs-5">Predict customer purchase behavior using machine learning. Enter customer details below to get an instant prediction.</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="card form-card shadow-lg border-0">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center fw-bold mb-4">Customer Details</h3>
+                <form id="predictForm" action="/predict" method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="age" class="form-label fw-semibold">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" min="18" max="100" placeholder="e.g. 35" required>
+                        <div class="invalid-feedback">Please enter a valid age between 18 and 100.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gender" class="form-label fw-semibold">Gender</label>
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a gender.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="salary" class="form-label fw-semibold">Estimated Salary</label>
+                        <input type="number" class="form-control" id="salary" name="salary" min="0" placeholder="e.g. 50000" required>
+                        <div class="invalid-feedback">Please enter a valid salary.</div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom btn-lg">Predict</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <footer class="footer text-center py-3">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Purchase Predictor — Muhammad Tauqir | Aptech Learning</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('predictForm')?.addEventListener('submit', function(e) {
+            const form = this;
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    </script>
+</body>
+</html>
